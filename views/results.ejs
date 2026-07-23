@@ -4,7 +4,7 @@
 <a href="/" class="btn btn-outline-secondary mb-4">Home</a>
 
 <div id="quotesList">
-  <% if (typeof quotes !== 'undefined') { %>
+  <% if (typeof quotes !== 'undefined' && quotes.length > 0) { %>
     <% for (let q of quotes) { %>
       <div class="card mb-3 shadow-sm">
         <div class="card-body">
@@ -22,10 +22,12 @@
         </div>
       </div>
     <% } %>
+  <% } else { %>
+    <p class="text-muted">No quotes found.</p>
   <% } %>
 </div>
 
-<!-- Author Info -->
+<!-- Bootstrap Modal for Author Info -->
 <div class="modal fade" id="authorModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">

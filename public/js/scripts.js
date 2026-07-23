@@ -10,10 +10,7 @@ async function getAuthorInfo(event) {
   event.preventDefault();
   let authorId = this.id;
 
-  if (!authorId) {
-    console.error("Author ID is missing!");
-    return;
-  }
+  if (!authorId) return;
 
   try {
     let url = `/api/author/${authorId}`;
@@ -28,21 +25,15 @@ async function getAuthorInfo(event) {
     if (data.length > 0) {
       let author = data[0];
 
-      // Set modal title
       document.getElementById("modalAuthorName").innerText = `${author.firstName} ${author.lastName}`;
 
-      // Standard neutral silhouette image as default fallback
       let fallbackImg = "https://upload.wikimedia.org/wikipedia/commons/7/7c/Profile_avatar_placeholder_large.png";
-
-      // Default image from DB
       let portraitUrl = author.portrait ? author.portrait.replace("http://", "https://") : fallbackImg;
 
-      // Local image for Einstein
       if (author.firstName === "Albert" && author.lastName === "Einstein") {
         portraitUrl = "/img/Einstein.png";
       }
 
-      // Set modal body HTML
       let modalBody = document.getElementById("modalAuthorBody");
       modalBody.innerHTML = `
         <img src="${portraitUrl}" 
@@ -57,7 +48,6 @@ async function getAuthorInfo(event) {
         <p class="text-start">${author.biography || ''}</p>
       `;
 
-      // Show Bootstrap Modal
       let myModal = new bootstrap.Modal(document.getElementById('authorModal'));
       myModal.show();
     }
