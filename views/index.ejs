@@ -1,0 +1,86 @@
+<%- include("partials/header.ejs") %>
+
+<h1 class="mb-4 text-center">Quote Finder</h1>
+
+<!-- Row 1: Keyword & Author -->
+<div class="row g-3 mb-4">
+  <!-- Search by Keyword -->
+  <div class="col-md-6">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Search by Keyword</h5>
+        <form action="/searchByKeyword" method="GET">
+          <div class="input-group">
+            <input type="text" name="keyword" class="form-control" placeholder="e.g. life" required>
+            <button class="btn btn-primary" type="submit">Search</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search by Author -->
+  <div class="col-md-6">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Search by Author</h5>
+        <form action="/searchByAuthor" method="GET">
+          <div class="input-group">
+            <select name="authorId" class="form-select">
+              <% if (typeof authors !== 'undefined') { %>
+                <% for (let author of authors) { %>
+                  <option value="<%= author.authorId %>">
+                    <%= author.firstName %> <%= author.lastName %>
+                  </option>
+                <% } %>
+              <% } %>
+            </select>
+            <button class="btn btn-primary" type="submit">Search</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Row 2: Category & Likes Range -->
+<div class="row g-3 mb-4">
+  <!-- Search by Category -->
+  <div class="col-md-6">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Search by Category</h5>
+        <form action="/searchByCategory" method="GET">
+          <div class="input-group">
+            <select name="category" class="form-select">
+              <% if (typeof categories !== 'undefined') { %>
+                <% for (let c of categories) { %>
+                  <option value="<%= c.category %>"><%= c.category %></option>
+                <% } %>
+              <% } %>
+            </select>
+            <button class="btn btn-primary" type="submit">Search</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search by Likes -->
+  <div class="col-md-6">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Search by Likes</h5>
+        <form action="/searchByLikes" method="GET">
+          <div class="input-group">
+            <input type="number" name="minLikes" class="form-control" placeholder="Min" required>
+            <input type="number" name="maxLikes" class="form-control" placeholder="Max" required>
+            <button class="btn btn-primary" type="submit">Search</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include("partials/footer.ejs") %>

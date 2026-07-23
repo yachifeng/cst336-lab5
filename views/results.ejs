@@ -1,0 +1,47 @@
+<%- include("partials/header.ejs") %>
+
+<h1 class="mb-4">Quotes Found</h1>
+<a href="/" class="btn btn-outline-secondary mb-4">Home</a>
+
+<div id="quotesList">
+  <% if (typeof quotes !== 'undefined') { %>
+    <% for (let q of quotes) { %>
+      <div class="card mb-3 shadow-sm">
+        <div class="card-body">
+          <blockquote class="blockquote mb-0">
+            <p>"<%= q.quote %>"</p>
+            <footer class="blockquote-footer">
+              <a href="#" class="author-link" id="<%= q.authorId %>">
+                <%= q.firstName %> <%= q.lastName %>
+              </a>
+              <% if (q.likes !== undefined) { %>
+                <span class="badge bg-secondary ms-2">Likes: <%= q.likes %></span>
+              <% } %>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    <% } %>
+  <% } %>
+</div>
+
+<!-- Author Info -->
+<div class="modal fade" id="authorModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalAuthorName">Author Info</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center" id="modalAuthorBody">
+        <!-- Author info injected by JS -->
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include("partials/footer.ejs") %>
+<script src="/js/scripts.js"></script>
